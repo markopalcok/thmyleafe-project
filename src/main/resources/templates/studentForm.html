@@ -1,0 +1,37 @@
+<!DOCTYPE HTML>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>FORM</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+
+<body>
+
+<h1>STUDENT REGISTERTOR FORM</h1>
+
+<form th:action="@{/processStudentForm}" th:object="${student}" method="POST">
+    Fist name: <input type="text" th:field="${student.firstName}" placeholder="What is your fist name?"/>
+    <br><br>
+    Last name: <input type="text" th:field="*{lastName}" placeholder="What is your last name?"/>
+    <br><br>
+    Select you country: <select th:field="${student.country}">
+    <option th:each="tempCountry : ${countries}" th:value="${tempCountry}" th:text="${tempCountry}"></option>
+</select>
+    <br><br>
+
+    Favorite Programming Language:
+    <input type="radio" th:field="${student.favLanguage}" th:each="tempProgLanguage : ${progLanguage}" th:value="${tempProgLanguage}" th:text="${tempProgLanguage}">
+    <br><br>
+    Favorite Operating System:
+    <input type="checkbox" th:field="${student.favOperatingSystem}" th:each="tempOperatingSystem : ${OperatingSystem}" th:value="${tempOperatingSystem}" th:text="${tempOperatingSystem}">
+    <br><br>
+
+    <input type="submit" value="Submit"/>
+</form>
+
+</body>
+
+
+</html>

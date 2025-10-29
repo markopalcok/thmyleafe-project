@@ -5,6 +5,8 @@ import java.util.List;
 
 import org.springframework.web.bind.annotation.InitBinder;
 
+import com.example.leaf.validation.CourseCode;
+
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
@@ -30,6 +32,9 @@ public class Student {
 
     @Pattern(regexp = "^[a-zA-Z0-9]{5}", message = "only 5 chars/digits")
     private String postalCode;
+
+    @CourseCode(value = "TOPS", message = "must start with TOPS")
+    private String courseCode;
 
     public Student() {
     }
@@ -88,6 +93,14 @@ public class Student {
 
     public void setPostalCode(final String postalCode) {
         this.postalCode = postalCode;
+    }
+
+    public String getCourseCode() {
+        return courseCode;
+    }
+
+    public void setCourseCode(final String courseCode) {
+        this.courseCode = courseCode;
     }
 
 }

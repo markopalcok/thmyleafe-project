@@ -45,6 +45,11 @@
 
     <br><br>
 
+    Course code: <input type="text" th:field="*{courseCode}" placeholder="What is your course code?"/>
+    <span th:if="${#fields.hasErrors('courseCode')}" th:errors="${student.courseCode}" class="error"></span>
+
+    <br><br>
+
     <input type="submit" value="Submit"/>
 </form>
 

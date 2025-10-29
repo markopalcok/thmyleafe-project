@@ -1,0 +1,38 @@
+<!DOCTYPE HTML>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>FORM</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+
+<body>
+
+<h1>STUDENT CONFIRMATION PAGE</h1>
+
+Student first name: <span th:text="${student.firstName}"></span>
+<br><br>
+Student last name: <span th:text="${student.lastName}"></span>
+<br><br>
+Student is from: <span th:text="${student.country}"></span>
+<br><br>
+Students favorite programming language is: <span th:text="${student.favLanguage}"></span>
+
+<br><br>
+Students favorite operating system is:
+<ul>
+    <li th:each="tempSystem : ${student.favOperatingSystem}" th:text="${tempSystem}">
+</ul>
+
+Students favorite number is: <span th:text="${student.favNumber}"></span>
+
+<br><br>
+
+Students postal code is: <span th:text="${student.postalCode}"></span>
+
+
+</body>
+
+
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE HTML>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>FORM</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+
+<body>
+
+    <form th:action="@{/processFormVersionTwo}" method="get">
+        <input type="text" name="studentName" placeholder="What is your name?"/>
+        <input type="submit"/>
+    </form>
+
+</body>
+
+
+</html>
